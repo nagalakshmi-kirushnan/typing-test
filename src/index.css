@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-50 font-sans text-slate-900 antialiased transition-colors duration-300;
+    background-image: radial-gradient(
+      circle at top left,
+      rgba(34, 197, 94, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.16), transparent 34%);
+  }
+
+  .dark body {
+    background-image: radial-gradient(
+      circle at top left,
+      rgba(16, 185, 129, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(circle at 85% 12%, rgba(2, 132, 199, 0.2), transparent 34%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-soft backdrop-blur-md transition duration-300 dark:border-slate-700 dark:bg-slate-900/80;
+  }
+
+  .chip-button {
+    @apply rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition duration-200 hover:border-brand-400 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-brand-400 dark:hover:text-brand-300;
+  }
+
+  .chip-button-active {
+    @apply border-brand-500 bg-brand-500 text-white shadow-md shadow-brand-500/20 dark:border-brand-400 dark:bg-brand-400 dark:text-slate-950;
+  }
+
+  .input-shell {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition duration-200 placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-brand-400;
+  }
+
+  .table-head-cell {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400;
+  }
+
+  .table-body-cell {
+    @apply px-4 py-3 text-sm text-slate-700 dark:text-slate-200;
+  }
+}
